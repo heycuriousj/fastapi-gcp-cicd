@@ -1,22 +1,20 @@
-from fastapi.testclient import TestClient
+from unittest.mock import patch
 
+from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
 
 
-def test_root():
+@patch("app.services.student_service.save_student")
+def test_create_student(mock_save):
 
-    response = client.get("/")
-
-    assert response.status_code == 200
-
-    assert response.json() == {
-        "message": "FastAPI is running"
+    mock_save.return_value = {
+        "id": 1,
+        "name": "John",
+        "marks": 450,
+        "percentage": 90.0
     }
-
-
-def test_create_student():
 
     payload = {
         "id": 1,

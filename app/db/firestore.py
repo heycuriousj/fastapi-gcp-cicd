@@ -9,10 +9,14 @@ from app.core.config import (
     FIREBASE_CREDENTIALS
 )
 
-cred = credentials.Certificate(
-    FIREBASE_CREDENTIALS
-)
+db = None
 
-firebase_admin.initialize_app(cred)
+if FIREBASE_CREDENTIALS:
 
-db = firestore.client()
+    cred = credentials.Certificate(
+        FIREBASE_CREDENTIALS
+    )
+
+    firebase_admin.initialize_app(cred)
+
+    db = firestore.client()
