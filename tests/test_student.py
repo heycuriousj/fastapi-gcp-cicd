@@ -6,7 +6,7 @@ from app.main import app
 client = TestClient(app)
 
 
-@patch("app.services.student_service.save_student")
+@patch("app.api.routes.student.save_student")
 def test_create_student(mock_save):
 
     mock_save.return_value = {
